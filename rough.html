@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4M Plastics - Customize Your Label</title>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            
+        }
+
+        .header {
+            background: #FFB537;
+            padding: 5px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+      
+
+        .export-btn {
+            background: #DC2827;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .export-btn:hover {
+            background: #c53030;
+        }
+
+        .container {
+            display: flex;
+            max-width: 90%;
+            margin: 0 auto;
+            padding: 30px;
+            gap: 30px;
+        }
+
+        .left-panel {
+            /* background: white; */
+            padding: 30px;
+            /* border-radius: 10px; */
+            /* border: 1px solid #ddd; */
+            width: 30%;
+            height: fit-content;
+        }
+
+        .panel-title {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .panel-title .highlight {
+            color: #DC2827;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            background: white;
+        }
+
+        select:focus, input[type="text"]:focus {
+            border-color: #ff6b35;
+            outline: none;
+        }
+
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-upload-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 12px;
+            background: #f7f7f7;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            color: #666;
+        }
+
+        .file-upload-btn:hover {
+            border-color: #ff6b35;
+            background: #fff;
+            color: #ff6b35;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .radio-option input[type="radio"] {
+            margin: 0;
+            width: auto;
+        }
+
+        .right-panel {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .template-preview {
+            position: relative;
+            background: white;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .template-img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            display: block;
+        }
+
+        .draggable-element {
+            position: absolute;
+            cursor: move;
+            user-select: none;
+            z-index: 10;
+        }
+
+        .draggable-element:hover {
+            opacity: 0.9;
+        }
+
+        .draggable-element.dragging {
+            opacity: 0.8;
+            z-index: 20;
+        }
+
+        .logo-element {
+            max-width: 100px;
+            max-height: 100px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .text-element {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 5px 10px;
+            border-radius: 3px;
+            border: 1px solid transparent;
+            color: #333;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .text-element:focus {
+            border-color: #ff6b35;
+            outline: none;
+            background: white;
+        }
+
+        .add-text-btn {
+            background: #48bb78;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .add-text-btn:hover {
+            background: #38a169;
+        }
+
+        .template-option {
+            width: 50px;
+            height: 30px;
+            object-fit: cover;
+            border-radius: 3px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        .template-dropdown-option {
+            display: flex;
+            align-items: center;
+            padding: 5px;
+        }
+
+        .template-dropdown-option span {
+            margin-left: 8px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .no-template {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #718096;
+            font-size: 18px;
+        }
+
+        /* .template-placeholder {
+            width: 80px;
+            height: 80px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 30px;
+        } */
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .left-panel {
+                width: 100%;
+            }
+        }
+
+
+
+
+
+
+
+        .template-gallery {
+  display: flex;
+
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.template-thumb {
+  width: 70px;
+  height: 50px;
+  object-fit: cover;
+  border: 2px solid #ccc;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.template-thumb:hover {
+  border-color: #ff6b35;
+  transform: scale(1.05);
+}
+
+.template-thumb.active {
+  border-color: #ff6b35;
+  box-shadow: 0 0 5px #ff6b35;
+}
+
+
+
+
+
+.accordion {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.accordion-header {
+  width: 100%;
+  text-align: left;
+  background: #f5f5f5;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  transition: 0.3s;
+}
+
+.accordion-header:hover {
+  background: #eaeaea;
+}
+
+.accordion-body {
+  display: none;
+  padding: 12px;
+  background: #fff;
+}
+
+.accordion-item.active .accordion-body {
+  display: flex;
+}
+.accordion-header {
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  background: #ffffff;
+  border: none;
+  display: flex;
+
+  justify-content: space-between; /* push icon to right */
+  align-items: center;
+}
+
+.accordion-icon {
+  transition: transform 0.3s ease;
+  width: 50px;
+}
+
+.accordion-item.active .accordion-icon {
+  transform: rotate(180deg); /* flips arrow up */
+}
+
+
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <img src="./images/4M_Packs_Logo.svg"/>
+        </div>
+        <button class="export-btn" onclick="exportLabel()">Export</button>
+    </div>
+
+    <div class="container">
+        <div class="left-panel">
+            <h2 class="panel-title">Customize Your <span class="highlight">Label</span></h2>
+            
+           <div class="form-group accordion-item">
+  <button class="accordion-header" for="template">Template <span class="accordion-icon "><img src="./images/icons/arrow_icon.svg" alt="arrow_icon" /></span></button>
+  <div id="template-gallery" class="template-gallery accordion-body" >
+    <img src="./images/Background-img.svg" 
+         alt="Template 1" 
+         class="template-thumb " 
+         onclick="selectTemplate(this)">
+    <img src="./images/bg_1.jpg" 
+         alt="Template 2" 
+         class="template-thumb" 
+         onclick="selectTemplate(this)">
+    <img src="./images/2_2 - 750 rec.png" 
+         alt="Template 3" 
+         class="template-thumb" 
+         onclick="selectTemplate(this)">
+         <img src="./images/template-1.jpg" 
+         alt="Template 3" 
+         class="template-thumb" 
+         onclick="selectTemplate(this)">
+         <!-- <img src="./images/template-2.jpg" 
+         alt="Template 3" 
+         class="template-thumb" 
+         onclick="selectTemplate(this)"> -->
+         <img src="./images/template-3.png" 
+         alt="Template 3" 
+         class="template-thumb" 
+         onclick="selectTemplate(this)">
+         <img src="./images/template-4.webp" 
+         alt="Template 3" 
+         class="template-thumb" 
+         onclick="selectTemplate(this)">
+  </div>
+</div>
+
+
+            <!-- <div class="form-group">
+                <label for="template-upload">Upload Template</label>
+                <div class="file-upload">
+                    <input type="file" id="template-upload" accept="image/png,image/jpeg,image/jpg" onchange="uploadTemplate(event)">
+                    <div class="file-upload-btn">
+                        📁 Upload Template Image
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- <div class="form-group accordion-item">
+                <button for="logo" class="accordion-header">Upload Your Logo</button>
+                <div class="file-upload" class="accordion-body">
+                    
+                    <div class="file-upload-btn">
+                        📁 Choose Image (JPG/PNG)
+                    </div>
+                </div>
+            </div> -->
+            <div class="form-group accordion-item">
+  <button class="accordion-header">Upload Your Logo <span class="accordion-icon "><img src="./images/icons/arrow_icon.svg" alt="arrow_icon" /></span></button>
+  <div class="accordion-body">
+    <div class="file-upload">
+      <input type="file" id="logo" accept="image/png,image/jpeg,image/jpg" onchange="uploadLogo(event)">
+      <div class="file-upload-btn">
+        📁 Choose Image (JPG/PNG)
+      </div>
+    </div>
+  </div>
+</div>
+
+
+            <div class="form-group accordion-item">
+                <button for="company-name" class="accordion-header">Your Company Name <span class="accordion-icon "><img src="./images/icons/arrow_icon.svg" alt="arrow_icon" /></span></button>
+                <div class="accordion-body">
+                     <input type="text" id="company-name" placeholder="Enter company name" onchange="updateCompanyName()" value="4M Plastics">
+                </div>
+               
+            </div>
+
+            <div class="form-group accordion-item">
+                <button for="address" class="accordion-header">Your Address <span class="accordion-icon "><img src="./images/icons/arrow_icon.svg" alt="arrow_icon" /></span></button>
+                <div class="accordion-body">
+                    <input type="text" id="address" placeholder="Enter address" onchange="updateAddress()" value="Your Address Here">
+                </div>
+                
+            </div>
+
+            <!-- <div class="form-group">
+                <label>Do you want to upload a promotion image?</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="promo-yes" name="promotion" value="yes">
+                        <label for="promo-yes">Yes</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="promo-no" name="promotion" value="no" checked>
+                        <label for="promo-no">No</label>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- <div class="form-group">
+                <label>Do you want to upload a QR image?</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="qr-yes" name="qr" value="yes">
+                        <label for="qr-yes">Yes</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="qr-no" name="qr" value="no" checked>
+                        <label for="qr-no">No</label>
+                    </div>
+                </div>
+            </div> -->
+
+            <div class="form-group accordion-item">
+  <button class="accordion-header" for="custom-text">Customized Text <span class="accordion-icon "><img src="./images/icons/arrow_icon.svg" alt="arrow_icon" /></span></button>
+  <div class="accordion-body">
+    <div style="display:flex; gap:10px;" >
+    <input type="text" id="custom-text" placeholder="Enter custom text">
+    <button class="add-text-btn" onclick="addCustomText()">+ Add</button>
+  </div>
+  </div>
+  
+</div>
+
+        </div>
+
+        <div class="right-panel">
+            <div class="canvas-container" id="canvas">
+                <div class="no-template" id="no-template">
+                    <div class="template-placeholder"></div>
+                    <!-- <div>Select a template to start designing</div> -->
+                </div>
+                
+                <div class="template-preview hidden" id="template-preview">
+                    <img class="template-img" id="template-img" src="" alt="Template">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let draggedElement = null;
+        let dragOffset = { x: 0, y: 0 };
+        let elementCounter = 0;
+        let templates = {};
+        let savedElements = [];
+
+
+        // Default template placeholder
+        const defaultTemplate = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="%23ffffff" stroke="%23cccccc" stroke-width="2"/><text x="200" y="130" text-anchor="middle" style="fill:%23999;font-size:16px">Template Preview</text></svg>';
+
+        function uploadTemplate(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const templateId = 'uploaded_' + Date.now();
+                    const templateName = file.name.split('.')[0];
+                    
+                    // Add to templates object
+                    templates[templateId] = e.target.result;
+                    
+                    // Add to dropdown with small preview image
+                    const templateSelect = document.getElementById('template');
+                    const option = document.createElement('option');
+                    option.value = templateId;
+                    option.textContent = templateName;
+                    option.style.backgroundImage = `url(${e.target.result})`;
+                    option.style.backgroundSize = '20px 12px';
+                    option.style.backgroundRepeat = 'no-repeat';
+                    option.style.backgroundPosition = '5px center';
+                    option.style.paddingLeft = '30px';
+                    templateSelect.appendChild(option);
+                    
+                    // Auto select the uploaded template
+                    templateSelect.value = templateId;
+                    changeTemplate();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function changeTemplate() {
+            const templateSelect = document.getElementById('template');
+            const noTemplate = document.getElementById('no-template');
+            const templatePreview = document.getElementById('template-preview');
+            const templateImg = document.getElementById('template-img');
+
+            if (templateSelect.value) {
+                templateImg.src = templates[templateSelect.value];
+                noTemplate.classList.add('hidden');
+                templatePreview.classList.remove('hidden');
+                
+                // Clear existing elements and add default text elements
+                clearDraggableElements();
+                addDefaultTextElements();
+            } else {
+                noTemplate.classList.remove('hidden');
+                templatePreview.classList.add('hidden');
+                clearDraggableElements();
+            }
+        }
+
+        function clearDraggableElements() {
+            const elements = document.querySelectorAll('.draggable-element');
+            elements.forEach(el => el.remove());
+        }
+
+        function addDefaultTextElements() {
+            const companyName = document.getElementById('company-name').value || '4M Plastics';
+            const address = document.getElementById('address').value || 'Your Address Here';
+
+            addTextElement(companyName, 40, 60, 'company-text');
+            addTextElement(address, 37, 75, 'address-text');
+        }
+
+        function uploadLogo(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    addLogoElement(e.target.result, 40, 20);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function addLogoElement(src, x, y) {
+            // Remove existing logo
+            const existingLogo = document.querySelector('.logo-element');
+            if (existingLogo) {
+                existingLogo.remove();
+            }
+
+            const templatePreview = document.getElementById('template-preview');
+            const logoEl = document.createElement('img');
+            logoEl.src = src;
+            logoEl.className = 'draggable-element logo-element';
+            logoEl.style.left = x + '%';
+            logoEl.style.top = y + '%';
+            
+            makeDraggable(logoEl);
+            templatePreview.appendChild(logoEl);
+        }
+
+        function addTextElement(text, x, y, id = null) {
+            const templatePreview = document.getElementById('template-preview');
+            const textEl = document.createElement('div');
+            textEl.className = 'draggable-element text-element';
+            textEl.contentEditable = true;
+            textEl.textContent = text;
+            textEl.style.left = x + '%';
+            textEl.style.top = y + '%';
+            
+            if (id) {
+                // Remove existing element with same ID
+                const existing = document.getElementById(id);
+                if (existing) existing.remove();
+                textEl.id = id;
+            } else {
+                textEl.id = 'custom-text-' + (++elementCounter);
+            }
+            
+            makeDraggable(textEl);
+            templatePreview.appendChild(textEl);
+        }
+
+         function updateCompanyName() {
+            const companyName = document.getElementById('company-name').value;
+            const companyTextEl = document.getElementById('company-text');
+            
+            if (companyTextEl) {
+                companyTextEl.textContent = companyName || '4M Plastics';
+            } else if (companyName && document.getElementById('template-preview').classList.contains('hidden') === false) {
+                addTextElement(companyName, 40, 60, 'company-text');
+            }
+        }
+
+        function updateAddress() {
+            const address = document.getElementById('address').value;
+            const addressTextEl = document.getElementById('address-text');
+            
+            if (addressTextEl) {
+                addressTextEl.textContent = address || 'Your Address Here';
+            } else if (address && document.getElementById('template-preview').classList.contains('hidden') === false) {
+                addTextElement(address, 35, 75, 'address-text');
+            }
+        }
+
+
+       function addCustomText() {
+  if (document.getElementById('template-preview').classList.contains('hidden')) {
+    alert('Please select a template first');
+    return;
+  }
+  
+  const input = document.getElementById('custom-text');
+  const text = input.value.trim();
+  if (text) {
+    addTextElement(text, 100, 160);
+    input.value = ""; // clear box after adding
+  }
+}
+
+
+        function makeDraggable(element) {
+            element.addEventListener('mousedown', function(e) {
+                draggedElement = element;
+                element.classList.add('dragging');
+                
+                const rect = element.getBoundingClientRect();
+                dragOffset.x = e.clientX - rect.left;
+                dragOffset.y = e.clientY - rect.top;
+                
+                e.preventDefault();
+            });
+        }
+
+      document.addEventListener('mousemove', function(e) {
+  if (draggedElement) {
+    const templatePreview = document.getElementById('template-preview');
+    const templateRect = templatePreview.getBoundingClientRect();
+
+    let newX = e.clientX - templateRect.left - dragOffset.x;
+    let newY = e.clientY - templateRect.top - dragOffset.y;
+
+    // Boundary constraints (in px)
+    newX = Math.max(0, Math.min(newX, templatePreview.offsetWidth - draggedElement.offsetWidth));
+    newY = Math.max(0, Math.min(newY, templatePreview.offsetHeight - draggedElement.offsetHeight));
+
+    // ✅ Convert px → %
+    let percentX = (newX / templatePreview.offsetWidth) * 100;
+    let percentY = (newY / templatePreview.offsetHeight) * 100;
+
+    draggedElement.style.left = percentX + "%";
+    draggedElement.style.top = percentY + "%";
+  }
+});
+
+
+        document.addEventListener('mouseup', function() {
+            if (draggedElement) {
+                draggedElement.classList.remove('dragging');
+                draggedElement = null;
+            }
+        });
+
+        function exportLabel() {
+            const templatePreview = document.getElementById('template-preview');
+            if (templatePreview.classList.contains('hidden')) {
+                alert('Please select a template first');
+                return;
+            }
+            
+            // Here you would implement the actual export functionality
+            // For now, we'll just show an alert
+            alert('Export functionality would be implemented here. The label design would be converted to PDF or image format.');
+        }
+
+        // Initialize default company name
+        document.getElementById('company-name').value = '4M Plastics';
+
+
+
+
+
+       function selectTemplate(img) {
+  // save old positions
+  saveDraggableElements();
+
+  // remove active class from all
+  document.querySelectorAll(".template-thumb").forEach(el => el.classList.remove("active"));
+  img.classList.add("active");
+
+  const noTemplate = document.getElementById("no-template");
+  const templatePreview = document.getElementById("template-preview");
+  const templateImg = document.getElementById("template-img");
+
+  templateImg.src = img.src;
+  noTemplate.classList.add("hidden");
+  templatePreview.classList.remove("hidden");
+
+  // clear old elements
+  clearDraggableElements();
+
+  // restore them in the same place
+  restoreDraggableElements();
+
+    // If no elements yet, add defaults
+  if (savedElements.length === 0) {
+    addDefaultTextElements();
+    addDefaultLogo();
+  }
+
+}
+
+
+
+// =======================accordion items show code================================
+
+document.querySelectorAll(".accordion-header").forEach(header => {
+  header.addEventListener("click", () => {
+    header.parentElement.classList.toggle("active");
+  });
+});
+
+// =================================================================================
+// ===========================Default Template show code======================== 
+
+
+// ✅ Show first thumbnail as default template on load
+window.addEventListener("DOMContentLoaded", () => {
+  const firstThumb = document.querySelector(".template-thumb");
+  if (firstThumb) {
+    selectTemplate(firstThumb); // use your existing function
+  }
+});
+
+// ===============================save logo when template change================================================= 
+function saveDraggableElements() {
+  savedElements = [];
+  document.querySelectorAll(".draggable-element").forEach(el => {
+    savedElements.push({
+      id: el.id,
+      type: el.classList.contains("logo-element") ? "logo" : "text",
+      content: el.tagName === "IMG" ? el.src : el.textContent,
+      left: el.style.left,
+      top: el.style.top
+    });
+  });
+}
+
+function restoreDraggableElements() {
+  const templatePreview = document.getElementById("template-preview");
+
+  savedElements.forEach(item => {
+    if (item.type === "logo") {
+      const logoEl = document.createElement("img");
+      logoEl.src = item.content;
+      logoEl.className = "draggable-element logo-element";
+      logoEl.style.left = item.left;
+      logoEl.style.top = item.top;
+      makeDraggable(logoEl);
+      templatePreview.appendChild(logoEl);
+    } else {
+      const textEl = document.createElement("div");
+      textEl.className = "draggable-element text-element";
+      textEl.contentEditable = true;
+      textEl.textContent = item.content;
+      textEl.style.left = item.left;
+      textEl.style.top = item.top;
+      if (item.id) textEl.id = item.id;
+      makeDraggable(textEl);
+      templatePreview.appendChild(textEl);
+    }
+  });
+}
+
+// =================================================================================
+function addDefaultLogo() {
+  const defaultLogo = "./images/4M_Packs_Logo.svg"; // your default logo path
+  addLogoElement(defaultLogo, 40, 30); // left 10%, top 10%
+}
+
+
+// =================================================================================
+
+// =================================================================================
+
+
+// =================================================================================
+
+// =================================================================================
+
+
+// =================================================================================
+
+// =================================================================================
+
+
+// =================================================================================
+
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

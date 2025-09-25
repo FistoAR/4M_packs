@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4M Plastics</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="icon" href="./images/4M_Packs_Logo.svg">
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+
+    </style>
+</head>
+<body>
+  <div class="header">
+        <div class="logo">
+            <img src="./images/4M_Packs_Logo.svg"/>
+        </div>
+        <button class="export-btn" onclick="exportLabel()">Export</button>
+    </div>
+
+    <div class="container">
+        <div class="left-panel">
+            <h2 class="panel-title">Customize Your <span class="highlight">Label</span></h2>
+            
+           <div class="form-group accordion-item">
+  <button class="accordion-header" for="template">Template <span class="accordion-icon "><img src="./images/icons/arrow_icon.svg" alt="arrow_icon" /></span></button>
+  <div id="template-gallery" class="template-gallery accordion-body" >
+    <img src="./images/Background-img.svg" 
+         alt="Template 1" 
+         class="template-thumb " 
+         onclick="selectTemplate(this)">
+    <img src="./images/bg_1.jpg" 
+         alt="Template 2" 
+         class="template-thumb" 
+         onclick="selectTemplate(this)">
+    <img src="./images/2_2 - 750 rec.png" 
+         alt="Template 3" 
+         class="template-thumb" 
+         onclick="selectTemplate(this)">
+         <img src="./images/template-1.jpg" 
+         alt="Template 3" 
+         class="template-thumb" 
+         onclick="selectTemplate(this)">
+         <!-- <img src="./images/template-2.jpg" 
+         alt="Template 3" 
+         class="template-thumb" 
+         onclick="selectTemplate(this)"> -->
+         <img src="./images/template-3.png" 
+         alt="Template 3" 
+         class="template-thumb" 
+         onclick="selectTemplate(this)">
+         <img src="./images/template-4.webp" 
+         alt="Template 3" 
+         class="template-thumb" 
+         onclick="selectTemplate(this)">
+  </div>
+</div>
+
+
+            <!-- <div class="form-group">
+                <label for="template-upload">Upload Template</label>
+                <div class="file-upload">
+                    <input type="file" id="template-upload" accept="image/png,image/jpeg,image/jpg" onchange="uploadTemplate(event)">
+                    <div class="file-upload-btn">
+                        📁 Upload Template Image
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- <div class="form-group accordion-item">
+                <button for="logo" class="accordion-header">Upload Your Logo</button>
+                <div class="file-upload" class="accordion-body">
+                    
+                    <div class="file-upload-btn">
+                        📁 Choose Image (JPG/PNG)
+                    </div>
+                </div>
+            </div> -->
+            <div class="form-group accordion-item">
+  <button class="accordion-header">Upload Your Logo <span class="accordion-icon "><img src="./images/icons/arrow_icon.svg" alt="arrow_icon" /></span></button>
+  <div class="accordion-body">
+    <div class="file-upload">
+      <input type="file" id="logo" accept="image/png,image/jpeg,image/jpg" onchange="uploadLogo(event)">
+      <div class="file-upload-btn">
+        📁 Choose Image (JPG/PNG)
+      </div>
+    </div>
+  </div>
+</div>
+
+
+            <!-- <div class="form-group accordion-item">
+                <button for="company-name" class="accordion-header">Your Company Name <span class="accordion-icon "><img src="./images/icons/arrow_icon.svg" alt="arrow_icon" /></span></button>
+                <div class="accordion-body">
+                     <textarea id="company-name" placeholder="Enter company name" onchange="updateCompanyName()" value="4M Plastics"></textarea>
+                </div>
+               
+            </div> -->
+
+            <div class="form-group accordion-item">
+  <button for="company-name" class="accordion-header">
+    Your Company Name 
+    <span class="accordion-icon">
+      <img src="./images/icons/arrow_icon.svg" alt="arrow_icon" />
+    </span>
+  </button>
+
+  <div class="accordion-body flex flex-col gap-3">
+    <!-- Input -->
+    <textarea id="company-name" 
+              placeholder="Enter company name" 
+              onchange="updateCompanyName()">4M Plastics</textarea>
+
+    <!-- Font selector -->
+    <div>
+      <label class="block text-sm font-semibold mb-1">Select Font</label>
+      <select id="company-font" onchange="updateCompanyStyle()">
+        <option value="Arial" selected>Arial</option>
+        <option value="Times New Roman">Times New Roman</option>
+        <option value="Courier New">Courier New</option>
+        <option value="Verdana">Verdana</option>
+      </select>
+    </div>
+
+    <!-- Font size -->
+    <div class="flex items-center gap-2">
+      <label for="company-size" class="text-sm font-semibold">Font size:</label>
+      <input type="number" id="company-size" value="16" min="8" max="72" onchange="updateCompanyStyle()">
+    </div>
+
+    <!-- Font color -->
+    <div>
+      <label class="block text-sm font-semibold mb-1">Font color</label>
+      <input type="color" id="company-color" value="#ffffff" onchange="updateCompanyStyle()">
+    </div>
+
+    <!-- Alignment + Bold -->
+    <div class="flex gap-2">
+      <button type="button" onclick="setAlignment('left')">⬅</button>
+      <button type="button" onclick="setAlignment('center')">⬍</button>
+      <button type="button" onclick="setAlignment('right')">➡</button>
+      <button type="button" onclick="toggleBold()">Bold</button>
+    </div>
+  </div>
+</div>
+
+
+            <div class="form-group accordion-item">
+  <button for="address" class="accordion-header">
+    Your Address
+    <span class="accordion-icon">
+      <img src="./images/icons/arrow_icon.svg" alt="arrow_icon" />
+    </span>
+  </button>
+
+  <div class="accordion-body flex flex-col gap-3">
+    <!-- Input -->
+    <textarea id="address"
+              placeholder="Enter address"
+              onchange="updateAddress()">Your Address Here</textarea>
+
+    <!-- Font selector -->
+    <div>
+      <label class="block text-sm font-semibold mb-1">Select Font</label>
+      <select id="address-font" onchange="updateAddressStyle()">
+        <option value="Arial" selected>Arial</option>
+        <option value="Times New Roman">Times New Roman</option>
+        <option value="Courier New">Courier New</option>
+        <option value="Verdana">Verdana</option>
+      </select>
+    </div>
+
+    <!-- Font size -->
+    <div class="flex items-center gap-2">
+      <label for="address-size" class="text-sm font-semibold">Font size:</label>
+      <input type="number" id="address-size" value="16" min="8" max="72" onchange="updateAddressStyle()">
+    </div>
+
+    <!-- Font color -->
+    <div>
+      <label class="block text-sm font-semibold mb-1">Font color</label>
+      <input type="color" id="address-color" value="#ffffff" onchange="updateAddressStyle()">
+    </div>
+
+    <!-- Alignment + Bold -->
+    <div class="flex gap-2">
+      <button type="button" onclick="setAddressAlignment('left')">⬅</button>
+      <button type="button" onclick="setAddressAlignment('center')">⬍</button>
+      <button type="button" onclick="setAddressAlignment('right')">➡</button>
+      <button type="button" onclick="toggleAddressBold()">Bold</button>
+    </div>
+  </div>
+</div>
+
+
+            <!-- <div class="form-group">
+                <label>Do you want to upload a promotion image?</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="promo-yes" name="promotion" value="yes">
+                        <label for="promo-yes">Yes</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="promo-no" name="promotion" value="no" checked>
+                        <label for="promo-no">No</label>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- <div class="form-group">
+                <label>Do you want to upload a QR image?</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="qr-yes" name="qr" value="yes">
+                        <label for="qr-yes">Yes</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="qr-no" name="qr" value="no" checked>
+                        <label for="qr-no">No</label>
+                    </div>
+                </div>
+            </div> -->
+
+        <div class="form-group accordion-item">
+  <button class="accordion-header" for="custom-text">
+    Customized Text 
+    <span class="accordion-icon">
+      <img src="./images/icons/arrow_icon.svg" alt="arrow_icon" />
+    </span>
+  </button>
+
+  <div class="accordion-body flex flex-col gap-3">
+    <!-- Input + Add Button -->
+    <div class="flex gap-2">
+      <input type="text" id="custom-text" placeholder="Enter custom text">
+      <button class="add-text-btn" id="add-text-btn" onclick="addCustomText()">+ Add</button>
+    </div>
+
+    <!-- Font selector -->
+    <div>
+      <label class="block text-sm font-semibold mb-1">Select Font</label>
+      <select id="custom-font" onchange="updateCustomStyle()">
+        <option value="Arial" selected>Arial</option>
+        <option value="Times New Roman">Times New Roman</option>
+        <option value="Courier New">Courier New</option>
+        <option value="Verdana">Verdana</option>
+      </select>
+    </div>
+
+    <!-- Font size -->
+    <div class="flex items-center gap-2">
+      <label for="custom-size" class="text-sm font-semibold">Font size:</label>
+      <input type="number" id="custom-size" value="16" min="8" max="72" onchange="updateCustomStyle()">
+    </div>
+
+    <!-- Font color -->
+    <div>
+      <label class="block text-sm font-semibold mb-1">Font color</label>
+      <input type="color" id="custom-color" value="#ffffff" onchange="updateCustomStyle()">
+    </div>
+
+    <!-- Alignment + Bold -->
+    <div class="flex gap-2">
+      <button type="button" onclick="setCustomAlignment('left')">⬅</button>
+      <button type="button" onclick="setCustomAlignment('center')">⬍</button>
+      <button type="button" onclick="setCustomAlignment('right')">➡</button>
+      <button type="button" onclick="toggleCustomBold()">Bold</button>
+    </div>
+  </div>
+</div>
+
+
+        </div>
+
+        <div class="right-panel">
+            <div class="canvas-container" id="canvas">
+                <div class="no-template" id="no-template">
+                    <div class="template-placeholder"></div>
+                    <!-- <div>Select a template to start designing</div> -->
+                </div>
+                
+                <div class="template-preview hidden" id="template-preview">
+                    <img class="template-img" id="template-img" src="" alt="Template">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js"> </script>
+</body>
+</html>
